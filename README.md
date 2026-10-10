@@ -13,12 +13,17 @@
 <p align="center">
   <a href="https://github.com/metinata/notify-send/actions/workflows/ci.yml"><img src="https://github.com/metinata/notify-send/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/metinata/notify-send/releases/latest"><img src="https://img.shields.io/github/v/release/metinata/notify-send" alt="Latest release"></a>
+  <a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/metinata/notify-send"><img src="https://img.shields.io/winget/v/metinata.notify-send?label=winget" alt="winget"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6" alt="Windows 10 and 11">
 </p>
 
 <p align="center">
   <img src="docs/assets/demo.svg" width="680" alt="Examples in a terminal: npm test &amp;&amp; notify-send &quot;Tests passed&quot; || notify-send -u critical &quot;Tests failed&quot; tells you when the tests are done and whether they passed; winget upgrade --all; notify-send &quot;Updates finished&quot; tells you when all your apps are updated; notify-send -A yes=Deploy -A no=Cancel &quot;Deploy to production?&quot; asks a question and prints yes when you click Deploy. A Windows notification from notify-send asks: Deploy to production?, with the buttons Deploy and Cancel">
+</p>
+
+<p align="center">
+  <a href="#installation"><img src="docs/assets/winget.svg" width="380" alt="Install with winget: winget install notify-send"></a>
 </p>
 
 ## Features
@@ -41,16 +46,23 @@
 
 ## Installation
 
-Run this in PowerShell:
+With [winget](https://learn.microsoft.com/windows/package-manager/winget/), the
+package manager built into Windows 11 and recent versions of Windows 10:
+
+```powershell
+winget install notify-send
+```
+
+Or with the [install script](install.ps1), in PowerShell:
 
 ```powershell
 irm https://github.com/metinata/notify-send/releases/latest/download/install.ps1 | iex
 ```
 
-The [install script](install.ps1) downloads the latest release for your machine,
-checks its SHA-256 checksum, puts `notify-send.exe` in
-`%LOCALAPPDATA%\Programs\notify-send` and adds that folder to your `PATH`. It needs
-no administrator rights. Run it again to update.
+The install script downloads the latest release for your machine, checks its
+SHA-256 checksum, puts `notify-send.exe` in `%LOCALAPPDATA%\Programs\notify-send`
+and adds that folder to your `PATH`. Neither way needs administrator rights. To
+update, run `winget upgrade notify-send`, or the install script again.
 
 The checksum comes from the same release, so it guards against a damaged
 download; for the release itself, the script trusts GitHub. To check that a
@@ -89,12 +101,16 @@ cargo install --git https://github.com/metinata/notify-send --locked
 `RUSTFLAGS` links the C runtime statically instead; without it, the program
 needs the Visual C++ Redistributable.
 
-A winget package is planned.
-
 </details>
 
 <details>
 <summary><b>Uninstall</b></summary>
+
+With winget:
+
+```powershell
+winget uninstall notify-send
+```
 
 If you used the install script, delete its folder and take it off your `PATH`:
 
@@ -196,7 +212,7 @@ $answer = notify-send -A yes=Deploy -A no=Cancel "Deploy to production?"
 if ($answer -eq 'yes') { .\deploy.ps1 }
 ```
 
-With [caffeinate for Windows](https://github.com/metinata/caffeinate-win), the PC
+With [caffeinate for Windows](https://github.com/metinata/caffeinate), the PC
 also stays awake until the command is done:
 
 ```powershell

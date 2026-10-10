@@ -139,11 +139,6 @@ latest release; keep the zip names it expects (`notify-send-<target>.zip`) stabl
      "$base/notify-send-aarch64-pc-windows-msvc.zip|arm64"
    ```
 
-   For the first release, create the package with `wingetcreate new` and the same
-   two URLs instead. Use the package identifier `metinata.notify-send`, the moniker
-   `notify-send`, and `notify-send.exe` as the portable command, as the README's
-   installation command expects.
-
 The winget package is updated by hand on purpose: automating it would mean
 storing a token that can write to the repository in its secrets.
 
