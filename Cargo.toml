@@ -25,7 +25,7 @@ name = "notify-send"
 path = "src/main.rs"
 
 [target.'cfg(windows)'.dependencies]
-windows = { version = "0.62.2", features = [
+windows = { version = "0.101.0", features = [
     "Data_Xml_Dom",
     "Foundation",
     "UI_Notifications",
