@@ -151,8 +151,8 @@ fn history() -> Vec<(String, String)> {
     };
     list.into_iter()
         .filter_map(|toast| {
-            let tag = toast.Tag().ok()?.to_string();
-            let xml = toast.Content().ok()?.GetXml().ok()?.to_string();
+            let tag = toast.Tag().ok()?.to_string_lossy();
+            let xml = toast.Content().ok()?.GetXml().ok()?.to_string_lossy();
             Some((tag, xml))
         })
         .collect()

@@ -11,7 +11,8 @@ MIT or Apache-2.0 license; see <https://github.com/rust-lang/rust/blob/master/CO
 <https://github.com/microsoft/windows-rs>
 
 `windows`, `windows-collections`, `windows-core`, `windows-future`, `windows-link`,
-`windows-numerics`, `windows-result`, `windows-strings` and `windows-threading`.
+`windows-numerics`, `windows-reference`, `windows-result`, `windows-strings`,
+`windows-threading` and `windows-time`.
 
 Available under the MIT or Apache-2.0 license; used here under the MIT license.
 

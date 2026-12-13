@@ -258,7 +258,7 @@ fn subscribe(remover: &Remover) -> Result<Receiver<Event>> {
         .Activated(&TypedEventHandler::<ToastNotification, IInspectable>::new(
             move |_, args| {
                 let args: ToastActivatedEventArgs = args.ok()?.cast()?;
-                let _ = send.send(Event::Activated(args.Arguments()?.to_string()));
+                let _ = send.send(Event::Activated(args.Arguments()?.to_string_lossy()));
                 Ok(())
             },
         ))?;
@@ -298,7 +298,7 @@ fn date_time(time: SystemTime) -> Result<IReference<DateTime>> {
         .unwrap_or(i64::MAX - UNIX_EPOCH_IN_TICKS)
         .saturating_add(UNIX_EPOCH_IN_TICKS);
     PropertyValue::CreateDateTime(DateTime {
-        UniversalTime: ticks,
+        universal_time: ticks,
     })?
     .cast()
 }
